@@ -1,0 +1,31 @@
+[project]
+name = "claude-smolagents-mcp"
+version = "0.1.0"
+description = "MCP server providing smolagents capabilities for Claude"
+authors = [{name = "Claude Integration", email = "noreply@example.com"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=0.9.0",
+    "anthropic>=0.40.0",
+    "smolagents>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+claude-smolagents-mcp = "mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_server"]
